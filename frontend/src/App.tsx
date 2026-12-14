@@ -10,6 +10,11 @@ import Checkout from "./pages/Checkout";
 import Login from "./pages/Login";
 import BookingConfirmation from "./pages/BookingConfirmation";
 import BookingHistory from "./pages/BookingHistory";
+import AdminDashboard from "./pages/admin/AdminDashboard";
+import ManageMovies from "./pages/admin/ManageMovies";
+import ManageTheatres from "./pages/admin/ManageTheatres";
+import ManageShows from "./pages/admin/ManageShows";
+
 export default function App() {
   const { pathname } = useLocation();
   useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
@@ -26,6 +31,11 @@ export default function App() {
       <Route path="register" element={<Login key="register" register />} />
       <Route path="bookings" element={<BookingHistory />} />
       <Route path="bookings/:bookingId" element={<BookingConfirmation />} />
+      <Route path="admin" element={<AdminDashboard />}>
+        <Route index element={<ManageMovies />} />
+        <Route path="theatres" element={<ManageTheatres />} />
+        <Route path="shows" element={<ManageShows />} />
+      </Route>
       <Route path="*" element={<Missing message="Page unavailable." />} />
     </Routes>
     <footer><div className="shell footer-content"><span>HyperForce Cinema</span><span>Hyderabad · Demo booking</span></div></footer>

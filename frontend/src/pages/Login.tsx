@@ -24,5 +24,9 @@ export default function Login({ register = false }: { register?: boolean }) {
     <Link className="text-link" to={register ? "/login" : "/register"} state={{ returnTo }}>
       {register ? "Already have a demo profile?" : "Create a demo profile"}
     </Link>
+    <button type="button" className="button ghost" onClick={() => {
+      setProfile({ name: "Demo Admin", email: "admin@example.com", role: "admin" });
+      navigate("/admin");
+    }}>Open admin demo</button>
   </form></main>;
 }

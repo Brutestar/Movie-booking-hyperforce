@@ -9,6 +9,7 @@ export default function Navbar() {
     <nav aria-label="Main navigation">
       <NavLink to="/" end>Movies</NavLink>
       <NavLink to="/bookings"><Ticket size={16} /> My bookings</NavLink>
+      {profile?.role === "admin" && <NavLink to="/admin">Admin</NavLink>}
     </nav>
     <div className="header-actions">
       <span className="city"><MapPin size={16} /> Hyderabad</span>

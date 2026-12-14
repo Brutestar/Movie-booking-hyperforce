@@ -18,6 +18,7 @@ type DemoState = {
   setShows: (shows: Show[]) => void;
   setProfile: (profile: Profile | null) => void;
   addBooking: (booking: Booking) => void;
+  cancelBooking: (id: string) => void;
 };
 
 const DemoContext = createContext<DemoState | null>(null);
@@ -72,6 +73,10 @@ export function DemoProvider({ children }: { children: ReactNode }) {
   return <DemoContext.Provider value={{
     movies, shows, theatres, setTheatres, bookings, profile, loading, error, setMovies, setShows, setProfile,
     addBooking: (booking) => setBookings((current) => [booking, ...current]),
+    cancelBooking: (id) => setBookings((current) => current.map((booking) =>
+      booking.id === id && booking.email === profile?.email
+        ? { ...booking, status: "Cancelled" } : booking
+    )),
   }}>{children}</DemoContext.Provider>;
 }
 

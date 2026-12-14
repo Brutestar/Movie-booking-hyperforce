@@ -17,6 +17,6 @@ export default function BookingConfirmation() {
     <dl><div><dt>Seats</dt><dd>{booking.seats.join(", ")}</dd></div>
       <div><dt>Total</dt><dd>{rupees(booking.total)}</dd></div>
       <div><dt>Reference</dt><dd>{booking.id.slice(0, 8).toUpperCase()}</dd></div></dl>
-    <Link to="/" className="button primary">Browse movies</Link>
+    <Link to="/bookings" className="button primary">My bookings</Link>
   </section></main>;
 }

@@ -9,6 +9,7 @@ import SeatSelection from "./pages/SeatSelection";
 import Checkout from "./pages/Checkout";
 import Login from "./pages/Login";
 import BookingConfirmation from "./pages/BookingConfirmation";
+import BookingHistory from "./pages/BookingHistory";
 export default function App() {
   const { pathname } = useLocation();
   useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
@@ -23,6 +24,7 @@ export default function App() {
       <Route path="shows/:showId/checkout" element={<Checkout />} />
       <Route path="login" element={<Login key="login" />} />
       <Route path="register" element={<Login key="register" register />} />
+      <Route path="bookings" element={<BookingHistory />} />
       <Route path="bookings/:bookingId" element={<BookingConfirmation />} />
       <Route path="*" element={<Missing message="Page unavailable." />} />
     </Routes>

@@ -1,4 +1,4 @@
-import { Film, MapPin, UserRound } from "lucide-react";
+import { Film, MapPin, Ticket, UserRound } from "lucide-react";
 import { Link, NavLink } from "react-router-dom";
 import { useDemo } from "../../context/DemoContext";
 
@@ -8,6 +8,7 @@ export default function Navbar() {
     <Link to="/" className="brand"><span className="brand-icon"><Film size={21} /></span>HyperForce <span>Cinema</span></Link>
     <nav aria-label="Main navigation">
       <NavLink to="/" end>Movies</NavLink>
+      <NavLink to="/bookings"><Ticket size={16} /> My bookings</NavLink>
     </nav>
     <div className="header-actions">
       <span className="city"><MapPin size={16} /> Hyderabad</span>

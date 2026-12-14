@@ -4,16 +4,20 @@ import type { Movie } from "../types/Movie";
 import { listMovies, sampleMovies, sampleShows } from "../services/movieService";
 import { hasCatalogApi } from "../services/api";
 
+type Profile = { name: string; email: string; role: "customer" | "admin" };
 type DemoState = {
   movies: Movie[];
   shows: Show[];
   theatres: string[];
   setTheatres: (theatres: string[]) => void;
   bookings: Booking[];
+  profile: Profile | null;
   loading: boolean;
   error: string;
   setMovies: (movies: Movie[]) => void;
   setShows: (shows: Show[]) => void;
+  setProfile: (profile: Profile | null) => void;
+  addBooking: (booking: Booking) => void;
 };
 
 const DemoContext = createContext<DemoState | null>(null);
@@ -41,7 +45,8 @@ export function DemoProvider({ children }: { children: ReactNode }) {
   const [localMovies, setMovies] = useStoredState("hf.movies.v1", sampleMovies);
   const [localShows, setShows] = useStoredState("hf.shows.v1", sampleShows);
   const [theatres, setTheatres] = useStoredState("hf.theatres.v1", [...new Set(sampleShows.map((show) => show.theatre))]);
-  const [bookings] = useStoredState<Booking[]>("hf.bookings.v1", []);
+  const [profile, setProfile] = useStoredState<Profile | null>("hf.profile.v1", null);
+  const [bookings, setBookings] = useStoredState<Booking[]>("hf.bookings.v1", []);
   const [apiMovies, setApiMovies] = useState<Movie[]>([]);
   const [loading, setLoading] = useState(hasCatalogApi);
   const [error, setError] = useState("");
@@ -65,7 +70,8 @@ export function DemoProvider({ children }: { children: ReactNode }) {
   }) : localShows;
 
   return <DemoContext.Provider value={{
-    movies, shows, theatres, setTheatres, bookings, loading, error, setMovies, setShows,
+    movies, shows, theatres, setTheatres, bookings, profile, loading, error, setMovies, setShows, setProfile,
+    addBooking: (booking) => setBookings((current) => [booking, ...current]),
   }}>{children}</DemoContext.Provider>;
 }
 

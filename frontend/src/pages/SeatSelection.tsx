@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useParams, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { useDemo } from "../context/DemoContext";
 import { Missing } from "../components/common/Missing";
@@ -10,6 +10,7 @@ import { showDates, takenSeats } from "../services/bookingService";
 export default function SeatSelection() {
   const { showId } = useParams();
   const [params] = useSearchParams();
+  const navigate = useNavigate();
   const { movies, shows, bookings, loading } = useDemo();
   const [selection, setSelection] = useState<{ key: string; seats: string[] }>({ key: "", seats: [] });
   const date = showDates().find((day) => day.id === params.get("date"));
@@ -30,7 +31,9 @@ export default function SeatSelection() {
         setSelection({ key, seats: seats.includes(seat) ? seats.filter((item) => item !== seat) : [...seats, seat] });
       }} />
       <BookingSummary movie={movie.title} theatre={show.theatre} showtime={show.time} date={date.label} seats={seats} price={show.price}>
-
+        <button className="button primary" type="button" disabled={!seats.length} onClick={() =>
+          navigate(`/shows/${encodeURIComponent(show.id)}/checkout?${new URLSearchParams({ date: date.id, seats: seats.join(",") })}`)
+        }>Continue to checkout</button>
       </BookingSummary>
     </div>
   </main>;

@@ -102,6 +102,10 @@ footer { margin-top: auto; border-top: 1px solid var(--line); }
 .seat-legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border: 1px solid #71637c; background: #2b2539; border-radius: 3px; margin-right: 5px; }
 .seat-legend span:nth-child(2)::before { background: var(--accent); }
 .seat-legend span:nth-child(3)::before { opacity: .35; }
+.auth-form, .ticket { max-width: 550px; margin-inline: auto; }
+.auth-form, .form-stack { display: grid; gap: 13px; }
+.auth-form label, .form-stack label { display: grid; gap: 4px; }
+.auth-form h1, .ticket h1 { font-size: clamp(2rem, 5vw, 3rem); }
 @media (max-width: 800px) {
   .booking-layout, .admin-grid { grid-template-columns: 1fr; }
   .shell { width: calc(100% - 32px); }

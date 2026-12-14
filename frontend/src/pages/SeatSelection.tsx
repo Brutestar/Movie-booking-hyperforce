@@ -1,0 +1,37 @@
+import { useState } from "react";
+import { Link, useParams, useSearchParams } from "react-router-dom";
+import { ArrowLeft } from "lucide-react";
+import { useDemo } from "../context/DemoContext";
+import { Missing } from "../components/common/Missing";
+import SeatLayout from "../components/booking/SeatLayout";
+import BookingSummary from "../components/booking/BookingSummary";
+import { showDates, takenSeats } from "../services/bookingService";
+
+export default function SeatSelection() {
+  const { showId } = useParams();
+  const [params] = useSearchParams();
+  const { movies, shows, bookings, loading } = useDemo();
+  const [selection, setSelection] = useState<{ key: string; seats: string[] }>({ key: "", seats: [] });
+  const date = showDates().find((day) => day.id === params.get("date"));
+  const show = shows.find((item) => item.id === showId);
+  const movie = movies.find((item) => item.id === show?.movieId);
+  if (loading) return <main className="shell page" role="status">Loading seats…</main>;
+  if (!date || !show || !movie) return <Missing message="Show unavailable." />;
+  const key = `${show.id}/${date.id}`;
+  const taken = takenSeats(bookings, show, date.id);
+  const seats = selection.key === key ? selection.seats.filter((seat) => !taken.has(seat)) : [];
+
+  return <main className="shell page">
+    <Link className="back-link" to={`/movies/${movie.id}/shows`}><ArrowLeft size={17} /> Showtimes</Link>
+    <h1>Choose your seats</h1><p className="muted">Select up to six seats.</p>
+    <div className="booking-layout">
+      <SeatLayout selected={seats} taken={taken} toggle={(seat) => {
+        if (!seats.includes(seat) && seats.length >= 6) return;
+        setSelection({ key, seats: seats.includes(seat) ? seats.filter((item) => item !== seat) : [...seats, seat] });
+      }} />
+      <BookingSummary movie={movie.title} theatre={show.theatre} showtime={show.time} date={date.label} seats={seats} price={show.price}>
+
+      </BookingSummary>
+    </div>
+  </main>;
+}

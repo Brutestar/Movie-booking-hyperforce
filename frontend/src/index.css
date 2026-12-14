@@ -85,7 +85,25 @@ footer { margin-top: auto; border-top: 1px solid var(--line); }
 .theatre h2, .ticket h2 { display: flex; align-items: center; gap: 10px; }
 .time { display: grid; text-align: center; gap: 3px; }
 .time span { color: var(--accent); font-size: .8rem; }
+.booking-layout, .admin-grid { display: grid; align-items: start; gap: 18px; margin-top: 22px; }
+.booking-layout { grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); }
+.summary dl, .ticket dl { margin: 16px 0; }
+.summary dl div, .ticket dl div { display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); padding: 9px 0; }
+.summary dt, .ticket dt { color: var(--muted); }
+.summary dd, .ticket dd { text-align: right; margin: 0; font-weight: 700; }
+.screen { color: var(--accent); text-transform: uppercase; letter-spacing: .16em; font-size: .72rem; padding: 10px; border: 1px solid #be8a80; border-radius: 70% 70% 0 0; height: 42px; text-align: center; margin: 0 auto 24px; max-width: 440px; background: #322430; }
+.seat-grid { display: grid; gap: 7px; max-width: 500px; margin-inline: auto; }
+.seat-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)) 8px repeat(5, minmax(0, 1fr)); gap: 5px; }
+.seat-row .seat:nth-child(6) { grid-column: 7; }
+.seat { border: 1px solid #71637c; border-radius: 6px 6px 3px 3px; min-height: 32px; font-size: clamp(.55rem, 1.3vw, .77rem); background: #2b2539; }
+.seat[aria-pressed="true"] { background: var(--accent); color: var(--ink); border-color: var(--accent); }
+.seat:disabled { text-decoration: line-through; }
+.seat-legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 18px; font-size: .75rem; color: var(--muted); }
+.seat-legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border: 1px solid #71637c; background: #2b2539; border-radius: 3px; margin-right: 5px; }
+.seat-legend span:nth-child(2)::before { background: var(--accent); }
+.seat-legend span:nth-child(3)::before { opacity: .35; }
 @media (max-width: 800px) {
+  .booking-layout, .admin-grid { grid-template-columns: 1fr; }
   .shell { width: calc(100% - 32px); }
   .header-content { flex-wrap: wrap; padding-block: 12px; gap: 12px; }
   .header-content nav { order: 3; width: 100%; }

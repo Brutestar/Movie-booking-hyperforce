@@ -9,7 +9,6 @@ export default function TheatreSelection() {
   const { movieId } = useParams();
   const { movies, shows, loading, error } = useDemo();
   const dates = showDates();
-  const [selected, choose] = useState("");
   const [date, setDate] = useState(dates[0].id);
   const movie = movies.find((item) => String(item.id) === movieId);
   if (loading) return <main className="shell page" role="status">Loading shows…</main>;
@@ -24,9 +23,9 @@ export default function TheatreSelection() {
     {[...new Set(movieShows.map((show) => show.theatre))].map((theatre) => <section className="panel theatre" key={theatre}>
       <h2><MapPin size={20} /> {theatre}</h2>
       <div className="choices">{movieShows.filter((show) => show.theatre === theatre).map((show) =>
-        <button className="button ghost time" key={show.id} aria-pressed={selected === show.id} onClick={() => choose(show.id)}>
+        <Link className="button ghost time" key={show.id} to={`/shows/${encodeURIComponent(show.id)}/seats?date=${date}`}>
           {show.time}<span>{rupees(show.price)}</span>
-        </button>
+        </Link>
       )}</div>
     </section>)}
     {!movieShows.length && <div className="panel">No showtimes available.</div>}

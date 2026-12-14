@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import type { Show } from "../types/Booking";
+import type { Booking, Show } from "../types/Booking";
 import type { Movie } from "../types/Movie";
 import { listMovies, sampleMovies, sampleShows } from "../services/movieService";
 import { hasCatalogApi } from "../services/api";
@@ -9,6 +9,7 @@ type DemoState = {
   shows: Show[];
   theatres: string[];
   setTheatres: (theatres: string[]) => void;
+  bookings: Booking[];
   loading: boolean;
   error: string;
   setMovies: (movies: Movie[]) => void;
@@ -40,6 +41,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
   const [localMovies, setMovies] = useStoredState("hf.movies.v1", sampleMovies);
   const [localShows, setShows] = useStoredState("hf.shows.v1", sampleShows);
   const [theatres, setTheatres] = useStoredState("hf.theatres.v1", [...new Set(sampleShows.map((show) => show.theatre))]);
+  const [bookings] = useStoredState<Booking[]>("hf.bookings.v1", []);
   const [apiMovies, setApiMovies] = useState<Movie[]>([]);
   const [loading, setLoading] = useState(hasCatalogApi);
   const [error, setError] = useState("");
@@ -63,7 +65,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
   }) : localShows;
 
   return <DemoContext.Provider value={{
-    movies, shows, theatres, setTheatres, loading, error, setMovies, setShows,
+    movies, shows, theatres, setTheatres, bookings, loading, error, setMovies, setShows,
   }}>{children}</DemoContext.Provider>;
 }
 

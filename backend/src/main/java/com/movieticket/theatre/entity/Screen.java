@@ -1,0 +1,1 @@
+package com.movieticket.theatre.entity;import jakarta.persistence.*;import lombok.*;@Entity @Table(name="screens") @Getter @Setter @NoArgsConstructor public class Screen {@Id @GeneratedValue(strategy=GenerationType.IDENTITY) Long id;@ManyToOne(optional=false) Theatre theatre;@Column(nullable=false) String name;@Column(name="row_count") int rows;int seatsPerRow;double basePrice;}

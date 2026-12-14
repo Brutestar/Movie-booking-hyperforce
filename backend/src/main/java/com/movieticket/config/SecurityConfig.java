@@ -1,29 +1,3 @@
-
 package com.movieticket.config;
-
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.config.Customizer;
-import org.springframework.security.web.SecurityFilterChain;
-
-@Configuration
-public class SecurityConfig {
-
-    @Bean
-    public SecurityFilterChain securityFilterChain(
-            HttpSecurity http) throws Exception {
-
-        http
-            .csrf(csrf -> csrf.disable())
-
-            .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/api/users/register").permitAll()
-                .anyRequest().authenticated()
-            )
-
-            .httpBasic(Customizer.withDefaults());
-
-        return http.build();
-    }
-}
+import com.movieticket.security.JwtAuthenticationFilter;import org.springframework.context.annotation.*;import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;import org.springframework.security.config.annotation.web.builders.HttpSecurity;import org.springframework.security.config.http.SessionCreationPolicy;import org.springframework.security.web.*;import org.springframework.http.HttpStatus;import org.springframework.security.web.authentication.HttpStatusEntryPoint;import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;import org.springframework.boot.web.servlet.FilterRegistrationBean;
+@Configuration @EnableMethodSecurity public class SecurityConfig {private final JwtAuthenticationFilter filter;public SecurityConfig(JwtAuthenticationFilter f){filter=f;}@Bean public SecurityFilterChain securityFilterChain(HttpSecurity http)throws Exception{return http.csrf(c->c.disable()).sessionManagement(s->s.sessionCreationPolicy(SessionCreationPolicy.STATELESS)).authorizeHttpRequests(a->a.requestMatchers("/api/users/register","/api/auth/login","/api/movies","/api/movies/**","/api/theatres","/api/theatres/*/screens","/api/shows/movie/*","/api/shows/*/seats").permitAll().anyRequest().authenticated()).exceptionHandling(e->e.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED))).httpBasic(h->h.disable()).formLogin(f->f.disable()).addFilterBefore(filter,UsernamePasswordAuthenticationFilter.class).build();}@Bean public FilterRegistrationBean<JwtAuthenticationFilter> disableContainerFilter(JwtAuthenticationFilter f){var r=new FilterRegistrationBean<>(f);r.setEnabled(false);return r;}}

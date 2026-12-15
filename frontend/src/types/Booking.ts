@@ -3,6 +3,7 @@ export interface Show {
   movieId: number;
   theatre: string;
   time: string;
+  date?: string;
   price: number;
 }
 
@@ -16,5 +17,5 @@ export interface Booking {
   date: string;
   seats: string[];
   total: number;
-  status: "Confirmed" | "Cancelled";
+  status: "Confirmed" | "Cancelled" | "Pending payment";
 }

@@ -46,6 +46,7 @@ nav a.active, .accent, .text-link { color: var(--accent); }
 .home, .page { padding-block: 30px 66px; }
 .hero { border: 1px solid #463348; position: relative; overflow: hidden; border-radius: 22px; min-height: 370px; display: flex; align-items: center; isolation: isolate; background: #25192a; }
 .art-palace { --art: url("/images/film-0.webp"); --tint: #49294e; }
+.movie-card .poster[href="/movies/1"] { --art: url("/images/rajasab-poster.jpeg"); }
 .art-eclipse { --art: url("/images/film-1.webp"); --tint: #542b23; }
 .art-river { --art: url("/images/film-2.webp"); --tint: #244a49; }
 .hero::before { content: ""; position: absolute; inset: 0 0 0 32%; z-index: -2; background: var(--tint) var(--art) center 52% / cover no-repeat; }

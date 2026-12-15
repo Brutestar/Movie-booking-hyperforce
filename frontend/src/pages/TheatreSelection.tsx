@@ -13,7 +13,7 @@ export default function TheatreSelection() {
   const movie = movies.find((item) => String(item.id) === movieId);
   if (loading) return <main className="shell page" role="status">Loading shows…</main>;
   if (error || !movie) return <Missing message={error || "Movie unavailable."} />;
-  const movieShows = shows.filter((show) => show.movieId === movie.id);
+  const movieShows = shows.filter((show) => show.movieId === movie.id && (!show.date || show.date === date));
   return <main className="shell page">
     <Link className="back-link" to={`/movies/${movie.id}`}><ArrowLeft size={17} /> Movie details</Link>
     <h1>{movie.title}</h1><p className="muted">Choose a date and showtime in Hyderabad.</p>

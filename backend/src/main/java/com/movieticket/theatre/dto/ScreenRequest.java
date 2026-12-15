@@ -1,0 +1,1 @@
+package com.movieticket.theatre.dto;import jakarta.validation.constraints.*;public record ScreenRequest(@NotNull Long theatreId,@NotBlank String name,@Min(1) int rows,@Min(1) int seatsPerRow,@DecimalMin("0.0") double basePrice){}

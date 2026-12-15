@@ -1,0 +1,3 @@
+package com.movieticket.auth.controller;
+import com.movieticket.auth.dto.*;import com.movieticket.auth.service.AuthService;import jakarta.validation.Valid;import org.springframework.http.*;import org.springframework.security.core.Authentication;import org.springframework.web.bind.annotation.*;
+@RestController @RequestMapping("/api/auth") public class AuthController {private final AuthService service;public AuthController(AuthService s){service=s;} @PostMapping("/login") public LoginResponseDTO login(@Valid @RequestBody LoginRequestDTO r){return service.login(r);} @GetMapping("/me") public java.util.Map<String,String> me(Authentication a){return java.util.Map.of("email",a.getName());}}

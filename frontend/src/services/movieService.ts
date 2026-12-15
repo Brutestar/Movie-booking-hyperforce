@@ -21,8 +21,8 @@ export async function listMovies(): Promise<Movie[]> {
   if (!Array.isArray(data) || !data.every((movie) =>
     movie && Number.isSafeInteger(movie.id) && typeof movie.title === "string"
     && typeof movie.language === "string" && typeof movie.genre === "string"
-    && typeof movie.description === "string" && Number.isFinite(movie.duration)
+    && typeof movie.description === "string" && Number.isFinite(movie.durationMinutes)
   )) throw new Error("The movie API response does not match the catalogue fields.");
   const artStyles = ["palace", "eclipse", "river"] as const;
-  return data.map((movie, index) => ({ ...movie, art: artStyles[index % artStyles.length] }));
+  return data.map((movie, index) => ({ ...movie, duration: movie.durationMinutes, art: artStyles[index % artStyles.length] }));
 }

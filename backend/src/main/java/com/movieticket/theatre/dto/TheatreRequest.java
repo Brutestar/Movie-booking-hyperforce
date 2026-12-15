@@ -1,0 +1,1 @@
+package com.movieticket.theatre.dto;import jakarta.validation.constraints.NotBlank;public record TheatreRequest(@NotBlank String name,String address,@NotBlank String city,String state,String pincode){}

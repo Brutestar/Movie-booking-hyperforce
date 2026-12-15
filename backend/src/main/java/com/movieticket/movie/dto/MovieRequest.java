@@ -1,0 +1,1 @@
+package com.movieticket.movie.dto;import jakarta.validation.constraints.*;public record MovieRequest(@NotBlank String title,String description,String genre,@Min(1) Integer durationMinutes,String language,String certificate,String posterUrl){}

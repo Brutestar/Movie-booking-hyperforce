@@ -1,0 +1,1 @@
+package com.movieticket.show.dto;import jakarta.validation.constraints.*;import java.time.LocalDateTime;public record ShowRequest(@NotNull Long movieId,@NotNull Long screenId,@NotNull LocalDateTime startsAt,@NotNull LocalDateTime endsAt){}

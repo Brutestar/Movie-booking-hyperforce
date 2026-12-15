@@ -1,0 +1,1 @@
+package com.movieticket.theatre.entity;import jakarta.persistence.*;import lombok.*;@Entity @Table(name="theatres") @Getter @Setter @NoArgsConstructor public class Theatre {@Id @GeneratedValue(strategy=GenerationType.IDENTITY) Long id;@Column(nullable=false) String name;String address;String city;String state;String pincode;boolean active=true;}
